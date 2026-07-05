@@ -1,0 +1,152 @@
+
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    #full-body{
+        width:100%;
+        display:flex;    
+    }
+
+    
+
+
+    #text{
+        width:90%;
+        background:#80bcb6;
+        padding:20px;
+    }
+  
+    .main-header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 30px;
+        background-color: hsl(220, 77%, 49%);
+        color: white;
+        font-family:'Lucida Sans';
+    }
+
+    .spacer {
+        width: 100px;
+    }
+
+    .h {
+        margin: 0;
+        font-size: 1.5rem;
+        flex-grow: 1;
+        text-align: center;
+    }
+
+    .home-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100px;
+        text-decoration: none;
+        background-color: #3498db;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 5px;
+        transition: background 0.3s ease;
+    }
+
+    .home-button:hover {
+        background-color: #eabde9;
+    }
+
+   
+    
+ 
+    
+ .nav-btn:hover {
+        background-color: #ddd;
+    } 
+   
+
+
+
+
+body {
+    font-family:'Lucida Sans';
+    background-color: #cbd9f4;
+    margin: 25px;
+    color: #333;
+    
+}
+
+
+h1 {
+    color: #dbdde9;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+h2 {
+    color: #662774;
+    border-left: 5px solid #2563eb;
+    padding-left: 10px;
+    margin-top: 25px;
+}
+
+
+h3 {
+    color: #48a756;
+}
+h4 {
+    color: #6d25b5;
+}
+h5 {
+    color: #b45427;
+}
+h6 {
+    color: #dd288f;
+}
+
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: #d1d5db;
+    margin: 20px 0;
+}
+
+ .nav-links {      
+    list-style: none;     
+    display: flex;      
+    gap: 25px;
+    }
+
+
+img {
+    width: 150px;
+    border-radius: 10px;
+    border: 2px solid #2563eb;
+    margin-top: 10px;
+}
+
+
+a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+a:hover {
+    background-color: #1e40af;
+}
+

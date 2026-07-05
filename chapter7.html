@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter07</title>
+<link rel="stylesheet" href="chapter7.css">
+</head>
+
+<body>
+  <header class="main-header">
+           <div class="spacer"></div>
+            
+            <h1 class="h">HTML and CSS</h1>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chapter8.html">chapter8</a></li>
+                
+
+            </ul>
+        
+     </header>
+     <section id="full-body">
+        <aside id="text">
+
+
+            <h1>SVG & Canvas</h1>
+            <hr>
+
+           
+            <h2>1. SVG Line</h2>
+            <svg width="100" height="120">
+            <line x1="0" y1="0" x2="100" y2="50" stroke="red" stroke-width="2" />
+            </svg>
+
+            <hr>
+
+            <h2>2. SVG Rectangle</h2>
+            <svg width="100" height="120">
+            <rect x="10" y="10" width="80" height="60" rx="8" ry="8"
+                    stroke="red" stroke-width="2" fill="green" />
+            </svg>
+
+            <hr>
+
+            <h2>3. SVG Circle</h2>
+            <svg width="100" height="120">
+            <circle cx="50" cy="50" r="40" stroke="red" stroke-width="2" fill="lightpink" />
+            </svg>
+
+            <hr>
+
+            <h2>4. SVG Ellipse</h2>
+            <svg width="100" height="120">
+            <ellipse cx="50" cy="50" rx="40" ry="20" fill="yellow" stroke="red" stroke-width="2" />
+            </svg>
+            <hr>
+            <h2>5. SVG line</h2>
+            <svg width="100" height="120">  <line x1="0" y1="0" x2="100" y2="50" stroke="red" stroke-width="2"
+            />
+            </svg>
+            <hr>
+
+            <h2>6 SVG Polyline</h2>
+            <svg width="100" height="100">
+            <polyline points="50,0 100,50 50,100 0,50"
+                        fill="none" stroke="red" stroke-width="2" />
+            </svg>
+
+            <hr>
+
+            <h2>7. SVG Polygon</h2>
+            <svg width="100" height="120">
+            <polygon points="50,0 100,50 50,100 0,50"
+                    fill="red" stroke="black" stroke-width="2" />
+            </svg>
+
+            <hr>
+
+            <h2>8 SVG Path</h2>
+            <svg width="100" height="100">
+            <path d="M50 0 L25 80 l50 0 Z" fill="none" stroke="red" stroke-width="2" />
+            </svg>
+
+            <hr>
+
+            <h2>9. SVG Text</h2>
+            <svg width="200" height="100">
+            <text x="10" y="20" fill="red">Welcome</text>
+            <tspan x="10" y="50" fill="pink">Bye</tspan>
+            </svg>
+            <hr>
+            <h2>10. SVG Link</h2>
+            <svg height="100" width="200"
+            xmlns:xlink="http://www.w3.org/1999/xlink">
+            <a xlink:href="https://www.abdurroufcollege.ac.bd/" target="_blank">    
+            <text x="0" y="20" fill="green">This is a link</text>  </a>
+            </svg>
+            <hr>
+            
+            <hr>
+            
+
+            <h2>11. SVG Linear Gradient</h2>
+            <svg width="210" height="120">
+            <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="pink" />
+            <stop offset="50%" stop-color="blue" />
+            <stop offset="100%" stop-color="yellow" />
+            </linearGradient>
+            </defs>
+            <rect width="200" height="100" fill="url(#grad1)" />
+            </svg>
+            <hr>
+            <h2>12. SVG Radial Gradient</h2>
+            <svg height="120" width="210">  <defs>    <radialGradient id="grad" cx="50%" cy="50%" r="50%" fx="30%"
+            fy="30%">      <stop offset="0%" stop-color="purple" />      <stop offset="50%" stop-color="green" />      <stop offset="100%" stop-color="red" />    </radialGradient>  </defs>  <rect x="0" y="0" width="200" height="100" fill="url(#grad)" />
+            </svg>
+            <hr>
+
+            <h2>13. SVG Filter (Blur)</h2>
+            <svg width="200" height="100">
+            <defs>
+            <filter id="blur">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" />
+            </filter>
+            </defs>
+            <rect width="200" height="100" fill="pink" filter="url(#blur)" />
+            </svg>
+
+            <hr>
+
+           
+            <h2>14. Canvas Text</h2>
+            <canvas id="c1" width="200" height="100" style="border:1px solid #ccc"></canvas>
+            <script>
+            var c = document.getElementById("c1");
+            var ctx = c.getContext("2d");
+            ctx.font = "20px Lucida Sans";
+            ctx.fillText(" Canvas", 20, 50);
+            </script>
+
+            <hr>
+
+         
+
+            
+
+            <h2>15. Canvas Circle</h2>
+            <canvas id="c3" width="200" height="100" style="border:1px solid #ccc"></canvas>
+            <script>
+            var c = document.getElementById("c3");
+            var ctx = c.getContext("2d");
+            ctx.arc(95,50,40,0,2*Math.PI);
+            ctx.stroke();
+            </script>
+
+            <hr>
+
+            <h2>16. Canvas Rectangle</h2>
+            <canvas id="c4" width="200" height="100" style="border:1px solid #ccc"></canvas>
+            <script>
+            var c = document.getElementById("c4");
+            var ctx = c.getContext("2d");
+            ctx.rect(20,20,160,60);
+            ctx.stroke();
+            </script>
+            <hr>
+            <h2>17. Canvas Gradients</h2>
+            <canvas id="canvas" width="200" height="100" style="border:
+            1px solid #ccc">  The canvas is not valid. .
+            </canvas>
+            <script>     
+            var c = document.getElementById("canvas"); 
+                var ctx = c.getContext("2d");       
+                    var grd = ctx.createLinearGradient(0, 0, 200, 0);
+                    grd.addColorStop(0, "pink"); 
+                    
+                    grd.addColorStop(1, "purple");        
+                    ctx.fillStyle = grd;      
+                    ctx.fillRect(20, 20, 160, 60);
+                    </script>
+                    <hr>
+            <h2>18. Canvas Radial Gradient</h2>
+            <canvas id="myCanvas" width="210" height="120" style="border:1px solid #dc6767;">
+                 The canvas is not valid.
+            </canvas>
+
+            <script>
+                var c = document.getElementById("myCanvas");
+                var ctx = c.getContext("2d");
+                var grd = ctx.createRadialGradient(60, 60, 10, 95, 50, 70);
+                grd.addColorStop(0, "pink");
+                grd.addColorStop(1, "purple");
+                ctx.fillStyle = grd;
+                ctx.fillRect(0, 0, 200, 100);
+            </script>
+            <hr>
+            <h2>19. Canvas Draw Image</h2>
+            <canvas id="my-canvas" width="200" height="100" style="border:
+            1px solid rgb(186, 22, 109)">  The canvas is not valid. .
+            </canvas>
+
+            <script>
+                var c = document.getElementById("my-canvas");
+                var ctx = c.getContext("2d");
+                const image = new Image();
+                image.onload = drawMyImage;
+                image.src = "../images/img_car.jpg";
+                function drawMyImage() {
+                ctx.drawImage(this, 50, 0);
+                ctx.drawImage(this, 0, 0, 80, 80);
+                }
+            </script>
+                    
+
+
+
+         </aside>
+
+
+     </section>
+</body>
+</html>

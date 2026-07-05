@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter10</title>
+<link rel="stylesheet" href="chapter10.css">
+</head>
+
+<body>
+    <header class="main-header">
+           <div class="spacer"></div>
+            
+            <h1 class="h">HTML and CSS</h1>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                              
+
+            </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+
+
+                <h1>HTML5 Advanced Features – Live Demo</h1>
+
+                <hr>
+                <h2>1. Drag and Drop</h2>
+
+                <div id="div1" draggable="true" ondragstart="dragStart(event)">
+                Drag it
+                </div>
+
+                <div id="div2" ondrop="drop(event)" ondragover="allowDrop(event)">
+                Drop Here
+                </div>
+
+                <hr>
+                <h2>2. Geolocation</h2>
+                <button onclick="getLocation()">Get Location</button>
+                <p id="location"></p>
+                <hr>
+                <h2>3. Web Store</h2>
+                <input type="text" id="name">
+                <br><br>
+
+                <button onclick="saveName()">Set</button>
+                <button onclick="showName()">Get</button>
+
+                <p id="result"></p>
+
+                <hr>
+                <h2>4. Local Storage</h2>
+                <input id="localname" placeholder="Enter your name"><br><br>
+                <button onclick="setLocal()">Set Data</button>
+                <button onclick="getLocal()">Get Data</button>
+
+                <hr>
+                <h2>5. Session Storage</h2>
+                <input id="sesssionname" placeholder="Enter your name"><br><br>
+                <button onclick="setSession()">Set Data</button>
+                <button onclick="getSession()">Get Data</button>
+
+                <hr>
+                <h2>6.Web Workers Counter</h2>
+                <p>Count: <span id="result1">0</span></p>
+
+                <button id="startBtn">Start Workers</button>
+                <button id="stopBtn">Stop Workers</button>
+
+                <script>
+                
+                function dragStart(ev) {
+                ev.dataTransfer.setData("id", ev.target.id);
+                }
+                function allowDrop(ev) {
+                ev.preventDefault();
+                }
+                function drop(ev) {
+                ev.preventDefault();
+                var data = ev.dataTransfer.getData("id");
+                ev.target.appendChild(document.getElementById(data));
+                }
+
+                
+                function getLocation() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(pos){
+                    document.getElementById("location").innerHTML =
+                    "Latitude: " + pos.coords.latitude + "<br>Longitude: " + pos.coords.longitude;
+                    });
+                }
+                }
+               
+                function saveName()
+                {
+                    if (typeof(Storage) !== "undefined") 
+                    {
+                        var name = document.getElementById("name").value;
+                        localStorage.setItem("myName", name);
+                        alert("Name Saved Successfully ✔");
+                    } 
+                    else {
+                        alert("Sorry! Web Storage not supported");
+                    }
+                };
+
+                function showName() {
+                    var value = localStorage.getItem("myName");
+                    document.getElementById("result").innerHTML = "Stored Name: " + value;
+                }
+
+               
+                function setLocal() {
+                    var name = document.getElementById("localname").value;
+
+                    if (typeof(Storage) !== "undefined") {
+                        localStorage.myName = name;   
+                        alert("Set Successfully");
+                    } 
+                    else {
+                        alert("Web Storage not supported");
+                    }
+                }
+
+                function getLocal() {
+                alert(localStorage.myName);
+                }
+
+                
+                function setSession() {
+                    if (typeof(Storage) !== "undefined") {
+                        var name = document.getElementById("sessionname").value; 
+                        sessionStorage.myName = name;  
+                        alert("Set Successfully");
+                    } 
+                    else {
+                        alert("Web Storage not supported");
+                    }
+                }
+
+                function getSession() {
+                    var value = sessionStorage.myName;
+
+                    if (value == null)
+                    {
+                        alert("No data found in Session Storage");
+                    } 
+                    else 
+                    {
+                        alert("Stored Name: " + value);
+                    }
+                };
+
+
+               
+                var w;
+
+               
+                var workerCode = `
+                var i = 0;
+                function count() {
+                i++;
+                postMessage(i);
+                setTimeout(count, 1000);
+                }
+                count();
+                `;
+
+                
+                document.getElementById("startBtn").onclick = function () {
+                if (typeof Worker !== "undefined") {
+                    if (!w) {
+                    var blob = new Blob([workerCode], { type: "application/javascript" });
+                    var url = URL.createObjectURL(blob);
+                    w = new Worker(url);
+                    }
+
+                    w.onmessage = function (event) {
+                    document.getElementById("result1").innerHTML = event.data;
+                    };
+                } else {
+                    alert("Web Workers not supported");
+                }
+                };
+
+                
+                document.getElementById("stopBtn").onclick = function () {
+                if (w) {
+                    w.terminate();
+                    w = undefined;
+                    document.getElementById("result1").innerHTML = "0";
+                }
+                };
+            </script>
+
+
+
+
+         </aside>
+
+     </section>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter13</title>
+<link rel="stylesheet" href="chapter13.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+         <li><a href="chapter14.html">chapter 14</a></li>                             
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+
+    <h1><b>CSS CasCading</b></h1>
+
+        <h2>1. Last Declaration Test</h2>
+
+        <h3>1.1 Rule 1 – Last Declaration Wins</h3>
+
+        <h2>Rule 2 – More Specific Selector Wins</h2>
+        <h3 id="heading-one" class="heading first">First Heading</h3>
+        <h3 id="heading-two" class="heading"> Second Heading</h3>
+
+        <hr>
+
+        <h2>Rule 3 – Inline Style Beats Internal & External</h2>
+        <h3 id="inline-test" style="color:rgb(44, 186, 91);">Inline Style ALWAYS Wins</h3>
+
+        <hr>
+
+        <h2>Rule 4 – !important is Strongest</h2>
+        <h3 id="important-test" style="color:rgb(184, 19, 19);">Important Rule Tested!</h3>
+
+        <hr>
+
+        <h2>2. CSS Inheritance</h2>
+        <article class="parent">
+            <h3>Parent is green</h3>
+            <p class="line first-line">First line (Inherited green)</p>
+            <p class="line second-line">Second line (yellow)</p>
+        </article>
+
+
+
+
+    </aside>
+    </section>
+</body>
+</html>

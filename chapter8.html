@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter08</title>
+<link rel="stylesheet" href="chapter8.css">
+</head>
+
+<body>
+ <header class="main-header">
+           <div class="spacer"></div>
+            
+            <h1 class="h">HTML and CSS</h1>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chapter9.html">chapter9</a></li>
+                
+
+            </ul>
+        
+     </header>
+     <section id="full-body">
+        <aside id="text">
+
+
+
+
+
+            <h1>Data URI & Display Types – Live Demo</h1>
+            <hr>
+
+           
+            <h2>1. Data URI (Download Text)</h2>
+
+            <textarea name="input" cols="30">Hi, i am jannat .......</textarea>
+            <br>
+            <a id="downloadLink" download="data.txt">Download Text</a>
+
+            <script>
+            var input = document.querySelector("textarea[name='input']");
+            var download = document.getElementById("downloadLink");
+
+            input.addEventListener("input", updateDownloadHref);
+            updateDownloadHref();
+
+            function updateDownloadHref() {
+            var text = input.value;
+            download.setAttribute("href","data:text/plain;charset=utf-8," + encodeURIComponent(text));
+            }
+            </script>
+
+            <hr>
+
+          
+            <h2>2. Block Elements</h2>
+            <div class="block">It is a block div .</div>
+            <p class="block">It is a block paragraph.</p>
+            <h3 class="block">It is a block class.</h3>
+
+            <hr>
+
+            <h2>3. Inline Elements</h2>
+            <span class="inline">SPAN</span>
+            <a href="#" class="inline">LINK</a>
+            <strong class="inline">STRONG</strong>
+            <em class="inline">EM</em>
+
+            <hr>
+
+           
+            <h2>4. Inline-Block Elements</h2>
+            <button class="inline-block">Button</button>
+            <input class="inline-block" placeholder="Input">
+            <img src="Resourses/image10.jpg" class="inline-block" width="60" alt="image">
+            <progress class="inline-block" value="60" max="100"></progress>
+
+
+
+         </aside>
+    </section>
+</body>
+</html>

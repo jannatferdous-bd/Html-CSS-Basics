@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter 5</title>
+<link rel="stylesheet" href="jschp5.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+         <li><a href="jschp6.html">chapter 6</a></li>                             
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+
+<h1>Chapter 5 – Arrays (Dynamic Lab)</h1>
+
+
+<div class="section">
+<h2>5.1 Checking If an Object Is an Array</h2>
+<textarea id="arr1">[1,2,3]</textarea>
+<button onclick="checkArray()">Check</button>
+<div id="o1" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.2 Iterating Over All the Elements in an Array</h2>
+<textarea id="arr2">["cat","dog","lion"]</textarea>
+<button onclick="iterate()">Iterate</button>
+<div id="o2" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.3 Checking If Two Arrays Are Equal</h2>
+<textarea id="arr3a">[1,2,3]</textarea>
+<textarea id="arr3b">[1,2,3]</textarea>
+<button onclick="compareArrays()">Compare</button>
+<div id="o3" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.4 Breaking Down an Array</h2>
+<textarea id="arr4">[10,20,30,40,50]</textarea>
+<button onclick="destruct()">Destructure</button>
+<div id="o4" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.5 Passing an Array to Math.max()</h2>
+<textarea id="arr5">[2,42,5,304,1]</textarea>
+<button onclick="maxVal()">Find Max</button>
+<div id="o5" class="output"></div>
+</div>
+
+<div class="section">
+<h2>5.6 Cloning an Array</h2>
+<textarea id="arr6">[1,2,3]</textarea>
+<button onclick="clone()">Clone</button>
+<div id="o6" class="output"></div>
+</div>
+
+<div class="section">
+<h2>5.7 Merging Two Arrays</h2>
+<textarea id="arr7a">[1,2]</textarea>
+<textarea id="arr7b">[3,4]</textarea>
+<button onclick="merge()">Merge</button>
+<div id="o7" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.8 Copying a Portion of an Array</h2>
+<textarea id="arr8">["a","b","c","d","e"]</textarea>
+<input id="start" placeholder="Start index">
+<input id="end" placeholder="End index">
+<button onclick="sliceArr()">Slice</button>
+<div id="o8" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.9 Filtering Array</h2>
+<textarea id="arr9">["elephant","tiger","emu","dog"]</textarea>
+<button onclick="filterE()">Filter E</button>
+<div id="o9" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.10 Emptying an Array</h2>
+<textarea id="arr10">[1,2,3]</textarea>
+<button onclick="empty()">Empty</button>
+<div id="o10" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.11 Removing Duplicates</h2>
+<textarea id="arr11">[1,2,2,3,3,4]</textarea>
+<button onclick="unique()">Remove</button>
+<div id="o11" class="output"></div>
+</div>
+
+
+
+
+
+<div class="section">
+<h2>5.13 Searching</h2>
+<textarea id="arr13">["Dhaka","Khulna","Sylhet"]</textarea>
+<input id="search" placeholder="Search value">
+<button onclick="searchArr()">Search</button>
+<div id="o13" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.14 Finding Value</h2>
+<textarea id="arr14">[1,5,100,3]</textarea>
+<button onclick="findBig()">Find >10</button>
+<div id="o14" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.15 Removing Element</h2>
+<textarea id="arr15">["dog","cat","lion"]</textarea>
+<input id="removeVal" placeholder="Value to remove">
+<button onclick="removeItem()">Remove</button>
+<div id="o15" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.16 Sorting Numbers</h2>
+<textarea id="arr16">[30,5,100,20]</textarea>
+<button onclick="sortArr()">Sort</button>
+<div id="o16" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.17 Map (x2)</h2>
+<textarea id="arr17">[1,2,3]</textarea>
+<button onclick="mapArr()">Map</button>
+<div id="o17" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.18 Reduce (Sum)</h2>
+<textarea id="arr18">[1,2,3,4]</textarea>
+<button onclick="reduceArr()">Reduce</button>
+<div id="o18" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.19 Validate Letters</h2>
+<textarea id="arr19">["cat","dog","123"]</textarea>
+<button onclick="validate()">Validate</button>
+<div id="o19" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>5.20 Set</h2>
+<textarea id="arr20">[1,2,2,3]</textarea>
+<button onclick="setArr()">Set</button>
+<div id="o20" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>21 Map</h2>
+<textarea id="arr21">[["a",10],["b",20]]</textarea>
+<button onclick="mapColl()">Map</button>
+<div id="o21" class="output"></div>
+</div>
+
+<script>
+const get = id => JSON.parse(document.getElementById(id).value);
+
+
+function checkArray(){ o1.innerHTML = Array.isArray(get("arr1")); }
+
+function iterate(){ o2.innerHTML = get("arr2").join(", "); }
+
+function compareArrays(){
+ const a=get("arr3a"), b=get("arr3b");
+ o3.innerHTML = JSON.stringify(a)==JSON.stringify(b);
+}
+
+
+
+function maxVal(){ o5.innerHTML = Math.max(...get("arr5")); }
+
+function clone(){ o6.innerHTML = JSON.stringify([...get("arr6")]); }
+
+function merge(){ o7.innerHTML = JSON.stringify([...get("arr7a"),...get("arr7b")]); }
+
+function sliceArr(){ o8.innerHTML = get("arr8").slice(start.value,end.value); }
+
+function filterE(){ o9.innerHTML = get("arr9").filter(x=>x[0]=="e"); }
+
+function empty(){ let a=get("arr10"); a.length=0; o10.innerHTML=a; }
+
+function unique(){ o11.innerHTML=[...new Set(get("arr11"))]; }
+
+
+
+
+
+function setArr(){ o20.innerHTML=[...new Set(get("arr20"))]; }
+
+function mapColl(){ o21.innerHTML = JSON.stringify(new Map(get("arr21"))); }
+</script>
+
+</aside>
+    </section>
+</body>
+</html>

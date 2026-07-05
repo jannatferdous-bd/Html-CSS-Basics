@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter3</title>
+<link rel="stylesheet" href="jschp3.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+         <li><a href="jschp4.html">chapter 4</a></li>                             
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+
+                <h2> Chapter 3 – Numbers Playground</h2>
+
+
+                <div class="box">
+                <h3>3.1 Random Number Generator</h3>
+                <input id="min" placeholder="Min value">
+                <input id="max" placeholder="Max value">
+                <button onclick="rand()">Generate</button>
+                <div id="r1" class="result"></div>
+                </div>
+
+                <div class="box">
+                <h3>3.3 Rounding to Decimal</h3>
+                <input id="roundNum" placeholder="Enter number">
+                <input id="roundPos" placeholder="Decimal places">
+                <button onclick="roundDecimal()">Round</button>
+                <div id="r2" class="result"></div>
+                </div>
+
+
+                <div class="box">
+                <h3>3.4 Accurate Money Calculation</h3>
+                <input id="balance" placeholder="Current balance">
+                <input id="expense" placeholder="Expense">
+                <button onclick="moneyCalc()">Calculate</button>
+                <div id="r3" class="result"></div>
+                </div>
+
+
+                <div class="box">
+                <h3>3.5 String → Number</h3>
+                <input id="numText" placeholder="Enter a string">
+                <button onclick="convertNum()">Convert</button>
+                <div id="r4" class="result"></div>
+                </div>
+
+
+                <div class="box">
+                <h3>3.7 Degree ↔ Radian</h3>
+                <input id="deg" placeholder="Degree">
+                <button onclick="toRad()">Convert to Radian</button>
+                <input id="rad" placeholder="Radian">
+                <button onclick="toDeg()">Convert to Degree</button>
+                <div id="r6" class="result"></div>
+                </div>
+
+
+                <div class="box">
+                <h3>3.8 Arc Length</h3>
+                <input id="angle" placeholder="Angle (degree)">
+                <input id="radius" placeholder="Radius">
+                <button onclick="arc()">Calculate</button>
+                <div id="r7" class="result"></div>
+                </div>
+
+
+                <div class="box">
+                <h3>3.9 BigInt Calculator</h3>
+                <input id="big1" placeholder="Big Number 1">
+                <input id="big2" placeholder="Big Number 2">
+                <button onclick="bigAdd()">Add</button>
+                <div id="r8" class="result"></div>
+                </div>
+
+           <script>
+
+
+                function rand(){
+                let min = Number(minInput.value);
+                let max = Number(maxInput.value);
+
+                if(isNaN(min) || isNaN(max)){
+                    r1.innerHTML="Enter valid numbers";
+                    return;
+                }
+                let random = Math.floor(Math.random()*(max-min+1))+min;
+                r1.innerHTML="Random = "+random;
+                }
+
+
+                function roundDecimal(){
+                let num = Number(roundNum.value);
+                let pos = Number(roundPos.value);
+                let result = Math.round(num*(10**pos))/(10**pos);
+                r2.innerHTML=result;
+                }
+
+
+                function moneyCalc(){
+                let bal = Math.round(Number(balance.value)*100);
+                let exp = Math.round(Number(expense.value)*100);
+                let final = (bal-exp)/100;
+                r3.innerHTML="Balance = "+final;
+                }
+
+
+                function convertNum(){
+                let val = numText.value;
+                let num = Number(val);
+                r4.innerHTML = isNaN(num) ? "Invalid Number" : "Converted = "+num;
+                }
+
+
+                function convertBase(){
+                let n = Number(decNum.value);
+                r5.innerHTML = 
+                "Binary: "+n.toString(2)+"<br>"+
+                "Hex: "+n.toString(16);
+                }
+
+
+                function toRad(){
+                let d = Number(deg.value);
+                r6.innerHTML = "Radian = "+ (d*Math.PI/180);
+                }
+                function toDeg(){
+                let r = Number(rad.value);
+                r6.innerHTML = "Degree = "+ (r*180/Math.PI);
+                }
+
+
+                function arc(){
+                let a = Number(angle.value);
+                let r = Number(radius.value);
+                let rad = a*Math.PI/180;
+                r7.innerHTML = "Arc Length = "+ (rad*r);
+                }
+
+
+                function bigAdd(){
+                let a = BigInt(big1.value);
+                let b = BigInt(big2.value);
+                r8.innerHTML = "Total = "+ (a+b);
+                }
+
+            </script>
+
+        </aside>
+
+
+    </section>
+</body>
+</html>

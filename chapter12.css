@@ -1,0 +1,176 @@
+*{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    
+    #full-body{
+        width:100%;
+        display:flex;    
+    }
+
+    body {
+        font-family:'Lucida Sans';
+       background-color: #cbd9f4;
+        margin: 25px;
+        color: #c51edf;    
+    }
+    .nav-links {      
+        list-style: none;     
+        display: flex;      
+        gap: 25px;
+    }
+    
+     a:hover {
+        background-color: #2956ec;
+    }
+    #menu a:hover{
+    background:#388d93;
+}#text{
+    width:90%;
+    background:#25dde0;
+    padding:20px;
+    color: rgb(227, 215, 215);
+}
+.main-header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 30px;
+        background-color: hsl(220, 77%, 49%);
+        color: white;
+        font-family:'Lucida Sans';
+    }
+
+     a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+     background-color: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    }
+
+    a:hover {
+        background-color: #1e40af;
+    }
+
+
+h1 {
+    color: #d5d8e2;
+}
+h2 {
+    color: #e80fdd;
+}
+hr {
+    margin: 20px 0;
+}
+p {
+    font-size: 18px;
+}
+
+
+#my-id {
+    color: rgb(168, 59, 59);
+}
+
+
+.my-class {
+    color: rgb(147, 225, 170);
+}
+.my-class.main {
+    color: rgb(205, 110, 169);
+}
+
+.my-book.main {  color: rgb(171, 181, 80);
+}
+.my-book 
+ {
+      color: rgb(222, 25, 176);
+}
+
+:link { color: rgb(51, 15, 231); }
+:visited { color: rgb(230, 11, 172); }
+
+
+button:focus{
+    color: rgb(221, 122, 122);
+}
+button:hover {
+     background: rgb(137, 137, 51); 
+    }
+button:active {
+     background: rgb(52, 168, 105);
+     }
+
+
+input:enabled { background: rgb(190, 192, 50); }
+input:disabled { background: hsl(0, 89%, 42%); }
+
+
+input:checked + span {
+    color: rgb(203, 79, 79);
+}
+
+
+input:invalid {  
+    background-color:red;
+}
+
+input:required {
+    border: 2px solid green;
+}
+input:out-of-range {
+    background: rgb(165, 40, 61);
+}
+
+
+.box p:first-child { color: rgb(219, 123, 190); }
+.box p:last-child { color: rgb(169, 169, 223); }
+.box p:nth-child(2) { color: rgb(145, 202, 145); }
+
+
+p:first-of-type { color:hsl(22, 83%, 59%); }
+p:last-of-type { font-weight: bold; }
+#a p:nth-child(2) {
+color: red;
+}
+#a p:nth-child(odd)
+ {
+color: rgb(64, 238, 66);
+}
+#a p:nth-child(even)
+ {
+text-shadow: 2px;
+}
+#b p:only-child {
+text-align: center;
+}
+#c p:first-of-type {
+color:rgb(154, 196, 218);
+}
+#c p:last-of-type {
+color: rgb(214, 141, 47);
+}
+#d p:nth-of-type(2) {
+color: rgb(97, 145, 215);
+}
+#e p:nth-last-of-type(2) {
+color: #121111;
+}
+#e p:only-of-type {
+color: red;
+}
+.text::first-letter {
+    font-size: 30px;
+    color: rgb(202, 226, 67);
+}
+.text::first-line {
+    color: rgb(232, 191, 28);
+}
+.text::selection {
+    background: yellow;
+    color: rgb(204, 49, 142);
+}

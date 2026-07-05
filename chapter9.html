@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter09</title>
+<link rel="stylesheet" href="chapter9.css">
+</head>
+
+<body>
+ <header class="main-header">
+           <div class="spacer"></div>
+            
+            <h1 class="h">HTML and CSS</h1>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chapter10.html">chapter10</a></li>
+                
+
+            </ul>
+        
+     </header>
+     <section id="full-body">
+        <aside id="text">
+
+
+            <h1>HTML Events</h1>
+
+            <hr>
+            <h2>1. onfocus</h2>
+            <input type="text" id="name" onfocus="focusMe(this)" onblur="blurMe()" placeholder="Enter name">
+            <hr>
+            <h2>2. Onblur</h2>
+            Enter your name: <input type="text" id="fname"
+            onblur="eventHandler()" />
+            <hr>
+            <h2>3. onchange</h2>
+            <select id="Sharees" onchange="changed()">
+            <option>Jamdani</option>
+            <option>Kathan</option>
+            <option>Cotton</option>
+            </select>
+
+            <hr>
+            <h2>4. oninput</h2>
+            <input type="text" id="live" oninput="inputChanged()">
+            <p id="output"></p>
+
+            <hr>
+            <h2>5. Onkeydown</h2>
+            <input type="text" onkeydown="keyDown()">
+            <hr>
+            <h2>6. Onkeyup</h2>
+            <input type="text" id="upper" onkeyup="keyUp()" placeholder="Auto Uppercase">
+            <hr>
+            <h2>7. Onkeypress</h2>
+            <input type="text" onkeypress="eventHandler()" />
+
+            <hr>
+            <h2>7. Onclick</h2>
+            <button onclick="click()">Click</button>
+            <hr>
+            <h2>8.  Odblclick </h2>
+            <button ondblclick="dblClick()">Double Click</button>
+            <hr>
+            
+           
+          
+
+           
+            <h2>9. Oncopy </h2>
+            <input type="text" value="Copy " oncopy="copied()">
+            <hr>
+            <h2>10. Oncut</h2>
+            <input type="text" value="Cut " oncut="cutted()">
+            <hr>
+            <h2>11.  Onpaste </h2>
+            <input type="text" placeholder="Paste here" onpaste="pasted()">
+            <script>
+            
+            function pageLoaded() {
+            alert("Page Loaded!");
+            };
+                function eventHandler() 
+            {        
+            alert("The browser window is resized!");     
+
+            } ; 
+            
+           
+            function focusMe(x) {
+            x.style.background = "yellow";
+            }
+            function blurMe() {
+            var x = document.getElementById("name");
+            alert("Hello " + x.value);
+            }
+            function changed() {
+            alert("You selected: " + document.getElementById("cars").value);
+            }
+            function inputChanged() {
+            var x = document.getElementById("live");
+            document.getElementById("output").innerHTML = "You typed: " + x.value;
+            }
+            function eventHandler()
+            {        
+                var x = document.getElementById("fname");   
+                    alert("Hi " + x.value);     
+                    };
+
+            /* ===== Keyboard Events ===== */
+            function keyDown() {
+            alert("Key Pressed");
+            }
+            function keyUp() {
+            var x = document.getElementById("upper");
+            x.value = x.value.toUpperCase();
+            }
+            function eventHandler()
+            {        
+            alert("You pressed a key inside the input field");  
+            }
+            /* ===== Mouse Events ===== */
+            function clickMe() {
+            alert("Button Clicked");
+            }
+            function dblClick() {
+            alert("Double Clicked");
+            }
+            function grow(x) {
+            x.style.fontSize = "30px";
+            }
+            function shrink(x) {
+            x.style.fontSize = "18px";
+            }
+            function mouseDown()
+            {       
+            document.getElementById("p1").style.color = "red";    
+                }       
+                function mouseUp()
+                {
+                    document.getElementById("p1").style.color = "blue";     
+                }   
+                function increaseFontSize(x)
+                {        x.style["font-size"] = "32px";    
+
+                    }       
+                    function decreaseFontSize(x)
+                    {        x.style["font-size"] = "20px";    
+
+                    }  
+
+            /* ===== Clipboard Events ===== */
+            function copied() { alert("Text Copied"); }
+            function cutted() { alert("Text Cut"); }
+            function pasted() { alert("Text Pasted"); }
+            </script>
+
+
+
+        </aside>
+    </section>
+
+</body>
+ </html>

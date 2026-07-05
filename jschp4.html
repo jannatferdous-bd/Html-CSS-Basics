@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter 4</title>
+<link rel="stylesheet" href="jschp4.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+         <li><a href="jschp5.html">chapter 5</a></li>                             
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+       
+
+                <aside id="text">
+                <h1>Chaper_04 Errors and Testing</h1>
+                
+                <div class="section">
+                <h2>1. Get Date Parts</h2>
+                <input id="y" placeholder="Year">
+                <input id="m" placeholder="Month (0-11)">
+                <input id="d" placeholder="Date">
+                <input id="h" placeholder="Hour">
+                <input id="min" placeholder="Minute">
+                <input id="s" placeholder="Second">
+                <button onclick="showDate()">Check</button>
+                <div id="o1" class="output"></div>
+                </div>
+
+                
+                <div class="section">
+                <h2>2. String to Date</h2>
+                <input id="dateStr" placeholder="Enter date (MM/DD/YYYY)">
+                <button onclick="convertDate()">Convert</button>
+                <div id="o2" class="output"></div>
+                </div>
+
+              
+                <div class="section">
+                <h2>3. Add Days</h2>
+                <input id="baseDate" placeholder="YYYY-MM-DD">
+                <input id="addDays" placeholder="Days to add">
+                <button onclick="add()">Calculate</button>
+                <div id="o3" class="output"></div>
+                </div>
+
+            
+
+                
+                <div class="section">
+                <h2>4. Date Difference</h2>
+                <input id="start" placeholder="YYYY-MM-DD">
+                <input id="end" placeholder="YYYY-MM-DD">
+                <button onclick="diff()">Calculate</button>
+                <div id="o5" class="output"></div>
+                </div>
+
+               
+
+                <script>
+               
+                function showDate(){
+                const d=new Date(y.value,m.value,d.value,h.value,min.value,s.value);
+                o1.innerHTML = `
+                Year: ${d.getFullYear()}<br>
+                Month: ${d.getMonth()}<br>
+                Date: ${d.getDate()}<br>
+                Day: ${d.getDay()}<br>
+                Time: ${d.getHours()}:${d.getMinutes()}:${d.getSeconds()}
+                `;
+                }
+
+                
+                function convertDate(){
+                const d=new Date(dateStr.value);
+                o2.innerHTML = isNaN(d) ? "Invalid Date" : d;
+                }
+
+                
+                function add(){
+                const d=new Date(baseDate.value);
+                d.setDate(d.getDate()+Number(addDays.value));
+                o3.innerHTML = d;
+                }
+
+               
+                function compare(){
+                const a=new Date(d1.value);
+                const b=new Date(d2.value);
+                o4.innerHTML = a>b ? "Date1 is later" : a<b ? "Date2 is later" : "Both same";
+                }
+
+             
+                function diff(){
+                const s=new Date(start.value);
+                const e=new Date(end.value);
+                const days=(e-s)/(1000*60*60*24);
+                o5.innerHTML = Math.trunc(days)+" days";
+                }
+
+               
+                
+                </script>
+    </section>
+    </aside>
+</body>
+</html>

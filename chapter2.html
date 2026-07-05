@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chapter02</title>
+    <link rel="stylesheet" href="chapter2.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="spacer"></div>
+        
+        <h1 class="h">HTML and CSS</h1>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="chapter3.html">Chapter3</a></li>
+            
+
+        </ul>
+       
+    </header>
+
+
+    <section id="full-body">
+
+       
+        <aside id="text">
+            <h1>Chapter 02</h1>    
+
+
+            <hr>               
+            <h2>1. External Links (Hyperlinks)</h2>
+            <a href="https://www.google.com" target="_blank">Go to Google</a>
+            <hr>
+
+          
+            <h2>2. Internal Links</h2>
+            <a href="#cat">Go to Cat</a><br>
+            <a href="#food">Go to Food</a>
+
+            <h3 id="cat">My Cat</h3>
+            <img src="Resourses/image6.jpg" alt="It is a cute cat" width="200">
+
+
+            <h3 id="food">My food</h3>
+            <img src="Resourses/image16.jpg" alt="This is appetizing food." width="200">
+            <br>
+
+            <a href="#">Back to Top</a>
+
+
+            <hr>
+
+        
+            <h2>3. Download Link</h2>
+            <a href="https://freerangestock.com/photos/1565/girl-with-attitude.html" download="img_girl">Download Image</a>
+
+            <hr>
+
+            <h2>4. Images & Attributes</h2>
+            <img src="Resourses/image1.jpg" alt="This is a Road" width="150">
+
+            <hr>
+
+            <h2>5. Image Map</h2>
+            <img src="Resourses/download.jpg.jpeg" alt="Navigation bar" usemap="#nav-bar"
+            width="160" height="80" />     
+            <map name="nav-bar">      
+                <area shape="rect" coords="20,20,80,60" alt="Threepieace"
+                href="#sharee" />      
+                <area shape="circle" coords="120,40,20" alt="Jewellery"
+                href="#bag" />    
+            </map>
+            <h3 id="bag">My Food Image</h3>    
+            <img src="Resourses/bag.jpg" alt="This is an img_bag" height="100" />     
+            <h3 id="sharee">My Pic</h3>   
+            <img src="Resourses/sharee.jpg" alt="This is a Sharee" height="100" />
+
+            <hr>  
+          
+            <!-- ================================================= -->
+            <h2>6. Unordered List</h2>            
+            <ul>
+            <li>Jamdani Sharee</li>
+            <li>Cotton Sharee</li>
+            <li>Slik Sharee</li>
+            </ul>
+            <hr>
+
+            <h2>7. Ordered List</h2>
+            <ol>
+            <li>Apple</li>
+            <li>Mango</li>
+            <li>Orange</li>
+            </ol>
+            <hr>
+            <h2>8. Description List</h2>
+            <dl>
+            <dt>Dress</dt>
+            <dd>Food</dd>
+            <dt>Study</dt>
+            <dd>Needs of a Student</dd>
+            </dl>
+
+            <hr>
+
+            <!-- ================================================= -->
+            <h2>9. Line Break & Horizontal Rule</h2>
+            <p>I am Jannat<br>I like flower.</p>
+            <hr>
+            <h2>10. Tables</h2>
+            <table>
+                <caption>January 2026</caption>
+
+                <colgroup>
+                    <col span="5" class="days">
+                    <col span="2" class="weekend">
+                </colgroup>
+
+                <thead>
+                    <tr>
+                        <th>Mon</th>
+                        <th>Tue</th>
+                        <th>Wed</th>
+                        <th>Thu</th>
+                        <th>Fri</th>
+                        <th>Sat</th>
+                        <th>Sun</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>4</td>
+                    </tr>
+
+                    <tr>
+                        <td>5</td>
+                        <td>6</td>
+                        <td>7</td>
+                        <td>8</td>
+                        <td>9</td>
+                        <td>10</td>
+                        <td>11</td>
+                    </tr>
+
+                    <tr>
+                        <td>12</td>
+                        <td>13</td>
+                        <td>14</td>
+                        <td>15</td>
+                        <td>16</td>
+                        <td>17</td>
+                        <td>18</td>
+                    </tr>
+
+                    <tr>
+                        <td>19</td>
+                        <td>20</td>
+                        <td>21</td>
+                        <td>22</td>
+                        <td>23</td>
+                        <td>24</td>
+                        <td>25</td>
+                    </tr>
+
+                    <tr>
+                        <td>26</td>
+                        <td>27</td>
+                        <td>28</td>
+                        <td>29</td>
+                        <td>30</td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <hr>
+
+            <!-- ================================================= -->
+            <h2>11. Progress Bar</h2>
+            <progress value="55" max="100"></progress>55%
+
+            <h2>12. Meter</h2>
+            <meter value="30" max="100"></meter> 30GB out of 100GB
+
+            <hr>
+
+            <!-- ================================================= -->
+           
+            <hr>
+
+            <!-- ================================================= -->
+            <h2>13. Iframe</h2>
+            <iframe src="https://www.britannica.com" width="300" height="200"></iframe>
+
+            <hr>
+
+            <!-- ================================================= -->
+           
+                 
+
+        </aside>
+
+    </section>
+
+    
+
+</body>
+</html>

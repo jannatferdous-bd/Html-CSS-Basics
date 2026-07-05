@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter05</title>
+<link rel="stylesheet" href="chapter5.css">
+
+
+</head>
+
+<body>
+
+        <header class="main-header">
+           <div class="spacer"></div>
+            
+            <h1 class="h">HTML and CSS</h1>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="chapter6.html">chapter6</a></li>
+                
+
+            </ul>
+        
+        </header>
+
+
+        <section id="full-body">
+
+    
+
+            <aside id="text">
+
+        <h1>HTML Forms</h1>
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>1. Basic Login Form</h2>
+        <form action="/login">
+        <label for="acc-name">Username:</label>
+        <input type="text" id="acc-name" name="username"><br><br>
+
+        <label for="acc-pass">Password:</label>
+        <input type="password" id="acc-pass" name="password"><br><br>
+
+        <input type="submit" value="Log in">
+        </form>
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>2. Label & Input</h2>
+        <label for="fname">First name:</label>
+        <input type="text" id="fname" name="firstname">
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>3. Textarea</h2>
+        <textarea name="comment" rows="3" cols="30">Enter your comment</textarea>
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>4. Select, Option & Optgroup</h2>
+        <select name="car">
+        <optgroup label="Swedish Cars">
+        <option value="volvo">Volvo</option>
+        <option value="saab">Saab</option>
+        </optgroup>
+        <optgroup label="German Cars">
+        <option value="mercedes">Mercedes</option>
+        <option value="audi">Audi</option>
+        </optgroup>
+        </select>
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>5. Button</h2>
+        <button onclick="alert('Hi')">Click Me</button>
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>6. Fieldset & Legend</h2>
+        <fieldset>
+        <legend>Profile</legend>
+        <label>First name:</label>
+        <input type="text"><br><br>
+        <label>Email:</label>
+        <input type="email">
+        </fieldset>
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>7. Datalist</h2>
+        <datalist id="car-list">
+        <option value="Volvo">
+        <option value="Saab">
+        <option value="Audi">
+        </datalist>
+        <input type="text" list="car-list">
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>8. Buttons</h2>
+        <input type="button" value="Alert" onclick="alert('Hello')">
+        <input type="submit">
+        <input type="reset">
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>9. Text Inputs</h2>
+        <input type="text" placeholder="Text">
+        <input type="password" placeholder="Password">
+        <input type="email" placeholder="Email">
+        <input type="url" placeholder="Website">
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>10. Number & Range</h2>
+        <input type="number" min="1" max="9">
+        <input type="range" min="0" max="10">
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>11. Checkbox</h2>
+        <input type="checkbox"> Book
+        <input type="checkbox"> Pen
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>12. Radio</h2>
+        <input type="radio" name="item"> Book
+        <input type="radio" name="item"> Pen
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>13. File Upload</h2>
+        <input type="file">
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>14. Date & Time</h2>
+        <input type="date">
+        <input type="time">
+        <input type="datetime-local">
+
+        <hr>
+
+        <!-- ======================================== -->
+        <h2>15. Color Picker</h2>
+        <input type="color">
+
+        <hr>
+
+
+        </aside>
+    </section>
+
+</body>
+</html>

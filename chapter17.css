@@ -1,0 +1,121 @@
+*{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    
+    #full-body{
+        width:100%;
+        display:flex;    
+    }
+
+    body {
+        font-family:'Lucida Sans';
+       background-color: #cbd9f4;
+        margin: 25px;
+        color: #c51edf;    
+    }
+    .nav-links {      
+        list-style: none;     
+        display: flex;      
+        gap: 25px;
+    }
+     a:hover {
+        background-color: #2956ec;
+    }
+    #text{
+    width:90%;
+    background:#25dde0;
+    padding:20px;
+    color: rgb(227, 215, 215);
+}
+.main-header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 30px;
+        background-color: hsl(220, 77%, 49%);
+        color: rgb(249, 239, 245);
+        font-family:'Lucida Sans';
+    }
+
+     a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+     background-color: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    }
+
+    a:hover {
+        background-color: #1e40af;
+    }
+    h2{
+        color: #c51edf;
+    }
+  
+.bg-color {
+  background-color: rgb(27, 195, 18);
+  padding: 20px;
+}
+/* 7.1.2 */
+.bg-image {
+  width: 630px;
+  height: 350px;
+  border: 1px solid rgb(224, 202, 202);
+  background-image: url("Resourses/image6.jpg");
+}
+
+.repeat-u {
+  width: 500px;
+  height: 150px;
+  background: url("Resourses/image6.jpg") repeat-x;
+}
+.repeat-p {
+  width: 300px;
+  height: 150px;
+  background: url("Resourses/image6.jpg") repeat-y;
+}
+.no-repeat {
+  width: 300px;
+  height: 150px;
+  background: url("Resourses/image6.jpg") no-repeat;
+}
+#space p {
+color: red;
+border: 1px solid red;
+width: 380px;
+height: 380px;
+background-image: url("Resourses/image6.jpg");
+background-repeat: space;
+}
+
+.position {
+  width: 300px;
+  height: 150px;
+  background: url("Resourses/image6.jpg") no-repeat right top;
+}
+.radial {
+  height: 100px;
+  background: radial-gradient(rgb(197, 23, 98), rgb(63, 194, 23), rgb(236, 117, 19));
+}
+.radial-repeat {
+  height: 100px;
+  background: repeating-radial-gradient(rgb(181, 24, 147), rgb(36, 153, 15) 10%, rgb(232, 137, 20) 20%);
+}
+.shorthand {
+  width: 300px;
+  height: 150px;
+  background: #ff0 url("bg.jpg") no-repeat right top;
+}
+.linear {
+  height: 100px;
+  background: linear-gradient(rgb(182, 13, 134), rgb(144, 207, 218));
+}
+.linear2 {
+  height: 100px;
+  background: linear-gradient(to bottom right,rgb(182, 13, 134), rgb(144, 207, 218));
+}

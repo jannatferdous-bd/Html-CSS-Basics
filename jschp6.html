@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter6</title>
+<link rel="stylesheet" href="jschp6.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+         <li><a href="jschp7.html">chapter 7</a></li>                             
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+
+<h1>Chapter 6 – Functions (Dynamic)</h1>
+
+
+<div class="section">
+<h2>6.1 Passing a Function as an Argument</h2>
+<button onclick="runCallback()">Run Callback</button>
+<div id="o1" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>6.2 Arrow Function (Square)</h2>
+<input id="num1" placeholder="Enter number">
+<button onclick="square()">Square</button>
+<div id="o2" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>6.3 Default Parameters</h2>
+<input id="a" placeholder="First number">
+<input id="b" placeholder="Second number">
+<input id="c" placeholder="Third number (optional)">
+<button onclick="addNums()">Add</button>
+<div id="o3" class="output"></div>
+</div>
+
+
+<div class="section">
+<h2>6.4 Rest Parameters</h2>
+<input id="nums" placeholder="Enter numbers e.g 2.3,4,5">
+<button onclick="sumRounds()">Sum Rounded</button>
+<div id="o4" class="output"></div>
+</div>
+
+
+
+
+<div class="section">
+<h2>6.5 Recursion</h2>
+<input id="fib" placeholder="Fibonacci number">
+<input id="fact" placeholder="Factorial number">
+<button onclick="calcRec()">Calculate</button>
+<div id="o7" class="output"></div>
+</div>
+
+<script>
+// 6.1
+function runCallback(){
+  function logTime(t){ o1.innerText="Logged at "+t.toLocaleTimeString(); }
+  setTimeout(()=>logTime(new Date()),1000);
+}
+
+// 6.2
+const sq = n => n*n;
+function square(){ o2.innerText = sq(Number(num1.value)); }
+
+// 6.3
+function addNums(){
+  const x=Number(a.value), y=Number(b.value), z=Number(c.value)||0;
+  o3.innerText = x+y+z;
+}
+
+// 6.4
+function sumRounds(){
+  const arr = nums.value.split(",").map(Number);
+  const sum = arr.reduce((s,n)=>s+Math.round(n),0);
+  o4.innerText = sum;
+}
+
+// 6.5
+function dateDiff(){
+  const n=new Date(d1.value);
+  const o=new Date(d2.value);
+  o5.innerText = (n-o)/1000+" seconds";
+}
+
+
+let count=0;
+function counter(){ count++; o6.innerText=count; }
+
+
+function fibonacci(n){ return n<2?n:fibonacci(n-1)+fibonacci(n-2); }
+function factorial(n){ return n<=1?1:n*factorial(n-1); }
+function calcRec(){
+  o7.innerText="Fibonacci: "+fibonacci(fib.value)+"\nFactorial: "+factorial(fact.value);
+}
+</script>
+</aside>
+    </section>
+</body>
+</html>

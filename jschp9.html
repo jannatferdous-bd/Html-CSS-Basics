@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter 9</title>
+<link rel="stylesheet" href="jschp9.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+                                  
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+
+<h1>Chapter 9 – Asynchronous Programming</h1>
+
+<!-- 9.1 -->
+<div class="section">
+<h2>9.1 Blocking vs Async Loop</h2>
+<p id="status">Ready</p>
+<button onclick="startBlocking()">Run Blocking</button>
+<button onclick="startAsync()">Run Async</button>
+<button onclick="stopAsync()">Stop Async</button>
+</div>
+
+<!-- 9.2 -->
+<div class="section">
+<h2>9.2 Promise (Fetch)</h2>
+<button onclick="checkStatus()">Check Image Status</button>
+<div id="o2" class="output"></div>
+</div>
+
+<!-- 9.3 -->
+<div class="section">
+<h2>9.3 Callback → Promise (Factorial)</h2>
+<input id="fact" placeholder="Enter number">
+<button onclick="runFactorial()">Calculate</button>
+<div id="o3" class="output"></div>
+</div>
+
+<!-- 9.4 -->
+<div class="section">
+<h2>9.4 Promise.all()</h2>
+<button onclick="runAll()">Run</button>
+<div id="o4" class="output"></div>
+</div>
+
+<!-- 9.5 -->
+<div class="section">
+<h2>9.5 Async / Await</h2>
+<button onclick="loadImg()">Load Image</button><br><br>
+<img id="img" width="250">
+</div>
+
+<!-- 9.6 -->
+<div class="section">
+<h2>9.6 Generator</h2>
+<button onclick="rollDice()">Roll Dice</button>
+<div id="o6" class="output"></div>
+</div>
+
+<!-- 9.7–9.8 -->
+<div class="section">
+<h2>9.7 – 9.8 Web Worker (Prime Numbers)</h2>
+From <input id="from" value="1">
+To <input id="to" value="5000">
+<button onclick="startWorker()">Start</button>
+<button onclick="stopWorker()">Cancel</button>
+<div id="o7" class="output"></div>
+</div>
+
+<script>
+/* ---------------- 9.1 ---------------- */
+let asyncRunning = false;
+
+function startBlocking(){
+  const end = Date.now() + 3000;
+  let c = 0;
+  status.innerText = "Blocking started...";
+  while(Date.now() < end){
+    c++;
+  }
+  status.innerText = "Blocking finished: " + c;
+}
+
+function startAsync(){
+  asyncRunning = true;
+  const end = Date.now() + 3000;
+  let c = 0;
+  status.innerText = "Async started...";
+
+  function run(){
+    if(!asyncRunning) {
+      status.innerText = "Async stopped";
+      return;
+    }
+    if(Date.now() < end){
+      c++;
+      status.innerText = "Generated " + c;
+      setTimeout(run, 1);
+    } else {
+      status.innerText = "Async finished: " + c;
+    }
+  }
+  run();
+}
+
+function stopAsync(){
+  asyncRunning = false;
+}
+
+/* ---------------- 9.2 ---------------- */
+function checkStatus(){
+ fetch("https://upload.wikimedia.org/wikipedia/commons/b/b2/Eagle_nebula_pillars.jpg")
+ .then(r=>o2.innerText="HTTP Status: "+r.status)
+ .catch(e=>o2.innerText=e);
+}
+
+/* ---------------- 9.3 ---------------- */
+function factorialPromise(n){
+ return new Promise((res,rej)=>{
+  if(n<0||n!=Math.trunc(n)) rej("Invalid");
+  setTimeout(()=>{
+   let r=1;
+   for(let i=1;i<=n;i++) r*=i;
+   res(r);
+  },1000);
+ });
+}
+function runFactorial(){
+ factorialPromise(Number(fact.value))
+ .then(r=>o3.innerText="Result: "+r)
+ .catch(e=>o3.innerText=e);
+}
+
+/* ---------------- 9.4 ---------------- */
+function randomWait(){
+ return new Promise(r=>{
+  const t=Math.random()*3000;
+  setTimeout(()=>r(Math.round(t)),t);
+ });
+}
+function runAll(){
+ Promise.all([randomWait(),randomWait(),randomWait()])
+ .then(v=>o4.innerText="All done in ms: "+v.join(", "));
+}
+
+/* ---------------- 9.5 ---------------- */
+async function loadImg(){
+ const r=await fetch("https://upload.wikimedia.org/wikipedia/commons/b/b2/Eagle_nebula_pillars.jpg");
+ const b=await r.blob();
+ img.src=URL.createObjectURL(b);
+}
+
+/* ---------------- 9.6 ---------------- */
+function* diceGen(){ while(true) yield Math.floor(Math.random()*6)+1; }
+const gen=diceGen();
+function rollDice(){
+ let s="";
+ for(let i=0;i<10;i++) s+=gen.next().value+" ";
+ o6.innerText=s;
+}
+
+/* ---------------- 9.7 – 9.8 ---------------- */
+let worker=null;
+
+function startWorker(){
+  stopWorker();
+  const code=`
+   onmessage=e=>{
+    const f=+e.data.from,t=+e.data.to;
+    let primes=[];
+    for(let n=f;n<=t;n++){
+     let p=true;
+     for(let i=2;i*i<=n;i++) if(n%i===0){p=false;break;}
+     if(p&&n>1) primes.push(n);
+    }
+    postMessage(primes);
+   }`;
+  const blob=new Blob([code],{type:"text/javascript"});
+  worker=new Worker(URL.createObjectURL(blob));
+  worker.onmessage=e=>o7.innerText=e.data.join(", ");
+  worker.postMessage({from:from.value,to:to.value});
+}
+
+function stopWorker(){
+  if(worker){
+    worker.terminate();
+    worker=null;
+    o7.innerText="Cancelled";
+  }
+}
+</script>
+
+    </section>
+</body>
+</html>

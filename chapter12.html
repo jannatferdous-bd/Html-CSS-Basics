@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter12</title>
+<link rel="stylesheet" href="chapter12.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+         <li><a href="chapter13.html">chapter 13</a></li>                             
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+            <h1>CSS Complete Selector </h1>
+
+            <hr>
+            <h2>1. Universal, Type, ID, Class</h2>
+
+            <div>
+                <p id="my-id">My-id is an ID selector</p>
+                <p class="my-class">My-class is a class selector</p>
+                <p class="my-class main">My-class Main is multiple class</p>
+            </div>
+            <p>This is a paragraph</p>
+            <hr>
+            <h2>2. Multiple-Selector</h2>
+            <div>     
+                <p class="my-book main">Some text</p>
+                    <p class="my-book">Another text</p> 
+                    </div>   
+                        <p>Another text</p>
+
+            <hr>
+            <h2>3. Links</h2>
+            <a>This is not a link</a><br>
+            <a href="#">Unvisited link</a><br>
+            <a href="https://google.com" target="_blank">Visited link</a>
+
+            <hr>
+            <h2>4. Hover, Focus, Active</h2>
+            <button>Hover / Click me</button>
+
+            <hr>
+            <h2>5. Enabled, Disabled, Checked</h2>
+            <input type="text" value="Enabled input"><br>
+            <input type="text" value="Disabled input" disabled><br><br>
+
+            <label><input type="radio" name="r"> <span>Male</span></label>
+            <label><input type="radio" name="r"> <span>Female</span></label><br>
+
+            <label><input type="checkbox"> <span>Enroll</span></label>
+
+            <hr>
+            <h2>6. Form Validation</h2>
+            <form action="" method="post">
+                <p>This text input must be five-letter code</p>
+                <input type="text" name="code" pattern="[A-Za-z]{5}"
+            title="five letter code." value="a" placeholder="[A-Za-z]{5}" />
+            </form>
+            <label for="required">Required</label><br>
+            <input id="required" type="text" required placeholder="Required field"><br>
+            <label for="outOfRange">Required</label><br>
+            <input id="outOfRange" type="number" min="1" max="8" value="10"><br>
+
+            <hr>
+            <h2>7. Child Selectors</h2>
+            <div class="box">
+                <p>Paragraph 1</p>
+                <p>Paragraph 2</p>
+                <p>Paragraph 3</p>
+            </div>
+
+            <hr>
+            <h2>8. Type based child selectors</h2>
+            <div class="typebox">
+                <div>Div</div>
+                <p>P 1</p>
+                <p>P 2</p>
+            </div>
+            <p>Outside P</p>
+            <hr>
+
+            <h3><u>Nth-Child</u></h3>
+
+            <div id="a" style="border: 1px solid rgb(27, 197, 95);">
+            <div>
+            <p>para 1</p>
+            <p>para 2</p>
+            <p>para 3</p>
+            </div>
+            <p>para 4</p>
+            <p>para 5</p>
+            <p>para 6</p>
+            </div>
+            <hr>
+            <h3><u>Only Child </u></h3>
+            <div id="t">
+            <div>
+            <p>para 1</p>
+            </div>
+            <p>para 2</p>
+            <p>para 3</p>
+            </div>
+            <hr>
+            <h3><u>Type of Elements</u></h3>
+            <div id="c">
+            <div>
+            <div>para 1</div>
+            <p>para 2</p>
+            <p>para 3</p>
+            </div>
+            <p>para 4</p>
+            </div>
+            <hr>
+            <h3><u>Nth-of-Type</u></h3>
+            <div id="d">
+            <div>para 1</div>
+            <p>para 2</p>
+            <p>para 3</p>
+            </div>
+            <p>para 4</p>
+            </div>
+            <hr>
+            <h3><u>Only-of-type</u></h3>
+            <div id="e">
+            <p>para 1</p>
+            <div>
+            <p>para 2</p>
+            <p>para 3</p>
+            <div>para 4</div>
+            </div>
+
+            </div>
+            <hr>
+         
+
+
+            <hr>
+            <h2>8. Pseudo Elements</h2>
+            <p class="text">This paragraph is belongs to pseudo elements</p>
+
+            <h3><u>Before</u></h3>
+            <div id="p">
+                <p>
+                    <label class="required">Username</label>
+                    <input type="text" style="color: rgb(183, 214, 115);" />
+                </p>
+                <p>
+                    <label>Email</label>
+                    <input type="text" />
+                </p>
+            </div>
+
+            <h3><u>After</u></h3>
+            <div id="i">
+                <p>
+                    <label class="required">Username</label>
+                    <input type="text" style="color: rgb(223, 118, 192);" />
+                </p>
+                <p>
+                    <label>Email</label>
+                    <input type="text" />
+                </p>
+            </div>
+            <hr>
+            
+
+
+        </aside>
+
+
+              
+
+     </section>
+
+</body>
+</html>

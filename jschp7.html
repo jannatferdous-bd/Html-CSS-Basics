@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>chapter 7</title>
+<link rel="stylesheet" href="jschp7.css">
+</head>
+
+<body>
+    <header class="main-header">
+      <div class="spacer"></div>
+            
+      <h1 class="h">HTML and CSS</h1>
+            
+       <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+         <li><a href="jschp9.html">chapter 9</a></li>                             
+
+        </ul>
+        
+    </header>
+    <section id="full-body">
+        <aside id="text">
+
+<h1>Chapter 7 – JavaScript Objects (Dynamic Practice)</h1>
+
+<!-- 7.1 -->
+<div class="section">
+<h2>7.1 Type Checking</h2>
+<input id="typeInput" placeholder="Enter value (e.g. 42, Hello)">
+<button onclick="checkType()">Check</button>
+<div class="output" id="typeOut"></div>
+</div>
+
+<!-- 7.2 -->
+<div class="section">
+<h2>7.2 Create Object</h2>
+<input id="first" placeholder="First Name">
+<input id="last" placeholder="Last Name">
+<button onclick="createStudent()">Create Student</button>
+<div class="output" id="studentOut"></div>
+</div>
+
+<!-- 7.3 -->
+<div class="section">
+<h2>7.3 Check Property</h2>
+<input id="prop" placeholder="Property name (firstName, lastName)">
+<button onclick="checkProperty()">Check</button>
+<div class="output" id="propOut"></div>
+</div>
+
+<!-- 7.4 -->
+<div class="section">
+<h2>7.4 Show All Properties</h2>
+<button onclick="listProperties()">Show</button>
+<div class="output" id="listOut"></div>
+</div>
+
+<!-- 7.5 -->
+<div class="section">
+<h2>7.5 Empty Object Test</h2>
+<button onclick="checkEmpty()">Check Empty</button>
+<div class="output" id="emptyOut"></div>
+</div>
+
+<!-- 7.6 -->
+<div class="section">
+<h2>7.6 Merge Objects</h2>
+<input id="country" placeholder="Country">
+<input id="city" placeholder="City">
+<button onclick="mergeObjects()">Merge</button>
+<div class="output" id="mergeOut"></div>
+</div>
+
+<!-- 7.7 defineProperty -->
+<div class="section">
+<h2>7.7 Define Property</h2>
+<button onclick="defineProp()">Define Properties</button>
+<div class="output" id="defineOut"></div>
+</div>
+
+<!-- 7.8 -->
+<div class="section">
+<h2>7.8 Object.freeze()</h2>
+<input id="freezeName" placeholder="Name">
+<button onclick="freezeObj()">Freeze</button>
+<div class="output" id="freezeOut"></div>
+</div>
+
+<!-- 7.9 -->
+<div class="section">
+<h2>7.9 Proxy</h2>
+<input id="price" placeholder="Enter price">
+<button onclick="proxyTest()">Set Price</button>
+<div class="output" id="proxyOut"></div>
+</div>
+
+<!-- 7.10 -->
+<div class="section">
+<h2>7.10 Shallow Clone</h2>
+<input id="score" placeholder="Score">
+<button onclick="cloneTest()">Clone</button>
+<div class="output" id="cloneOut"></div>
+</div>
+
+<!-- 7.11 -->
+<div class="section">
+<h2>7.11 Deep Copy</h2>
+<button onclick="deepCopy()">Test</button>
+<div class="output" id="deepOut"></div>
+</div>
+
+<!-- 7.12 -->
+<div class="section">
+<h2>7.12 Symbol</h2>
+<input id="secret" placeholder="Enter secret">
+<button onclick="storeSecret()">Store</button>
+<div class="output" id="symbolOut"></div>
+</div>
+
+<!-- 7.13 -->
+<div class="section">
+<h2>7.13 Enum</h2>
+<button onclick="setLight('green')">Green</button>
+<button onclick="setLight('yellow')">Yellow</button>
+<button onclick="setLight('red')">Red</button>
+<div class="output" id="lightOut"></div>
+</div>
+
+<script>
+
+let student={};
+
+// 7.1
+function checkType(){
+ let v=typeInput.value;
+ let result=isNaN(v)?"String":"Number";
+ typeOut.innerText="Type: "+result;
+}
+
+// 7.2
+function createStudent(){
+ student={firstName:first.value,lastName:last.value};
+ studentOut.innerText="Created: "+student.firstName+" "+student.lastName;
+}
+
+// 7.3
+function checkProperty(){
+ propOut.innerText=(prop.value in student)?"Property Exists":"Property Not Found";
+}
+
+// 7.4
+function listProperties(){
+ let txt="";
+ for(let k in student) txt+=k+" = "+student[k]+" | ";
+ listOut.innerText=txt;
+}
+
+// 7.5
+function checkEmpty(){
+ let obj={};
+ emptyOut.innerText=Object.keys(obj).length===0?"Empty Object":"Not Empty";
+}
+
+// 7.6
+function mergeObjects(){
+ let a={name:"Imtiyaz"};
+ let b={country:country.value,city:city.value};
+ let m={...a,...b};
+ mergeOut.innerText=m.name+" lives in "+m.city+", "+m.country;
+}
+
+// 7.7
+function defineProp(){
+ let data={};
+ Object.defineProperty(data,"type",{value:"primary",enumerable:true});
+ Object.defineProperty(data,"id",{value:1,writable:true});
+ defineOut.innerText="Type="+data.type+" , ID="+data.id;
+}
+
+// 7.8
+function freezeObj(){
+ let o={name:freezeName.value};
+ Object.freeze(o);
+ o.name="Changed";
+ freezeOut.innerText="Frozen Name: "+o.name;
+}
+
+// 7.9
+function proxyTest(){
+ let product={name:"Apple"};
+ let proxy=new Proxy(product,{
+  set(target,prop,value){
+   if(prop==="price" && isNaN(value)) throw "Invalid price";
+   target[prop]=value;
+   return true;
+  }
+ });
+ try{
+  proxy.price=price.value;
+  proxyOut.innerText="Price set to "+product.price;
+ }catch(e){
+  proxyOut.innerText="Error: "+e;
+ }
+}
+
+// 7.10
+function cloneTest(){
+ let s={scores:[score.value]};
+ let copy={...s};
+ copy.scores[0]=0;
+ cloneOut.innerText="Original: "+s.scores+" | Clone: "+copy.scores;
+}
+
+// 7.11
+function deepCopy(){
+ let a={scores:[10,20]};
+ let b={...a,scores:[...a.scores]};
+ b.scores[0]=99;
+ deepOut.innerText="Original: "+a.scores+" | Deep Copy: "+b.scores;
+}
+
+// 7.12
+function storeSecret(){
+ let box={};
+ let k=Symbol();
+ box[k]=secret.value;
+ symbolOut.innerText="Stored Secret: "+box[k];
+}
+
+// 7.13
+function setLight(l){
+ if(l==="green") lightOut.innerText="Green Light";
+ if(l==="yellow") lightOut.innerText="Yellow Light";
+ if(l==="red") lightOut.innerText="Red Light";
+}
+
+</script>
+
+</aside>
+    </section>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - My Project</title>
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00c6ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #020617;
+            display: flex;
+            flex-direction: column;
+            color: #fff;
+        }
+
+        nav {
+            height: 70px;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        .login-info {
+            width: 420px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .login-info h2 {
+            margin-bottom: 20px;
+        }
+
+        .login-item {
+            margin-bottom: 15px;
+        }
+
+        .login-item i {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 6px;
+            border: none;
+            background: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .extra {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .extra a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+
+
+   
+    <nav>
+        <div class="logo">J<span>F</span>I</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+             <li><a href="register.html">Register</a></li>
+        </ul>
+    </nav>
+
+    
+    <main>
+        <section class="login-info">
+            <h2>Login</h2>
+
+            <div class="login-item">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" placeholder="Username" required>
+            </div>
+
+            <div class="login-item">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="Password" required>
+            </div>
+
+           
+            <button onclick="loginUser()">Login</button>
+
+            <div class="extra">
+                <p>Don't have an account? <a href="register.html">Register</a></p>
+            </div>
+        </section>
+    </main>
+   <script>
+    function loginUser() {
+        const user = document.querySelector('input[type="text"]').value;
+        const pass = document.querySelector('input[type="password"]').value;
+
+        const savedUser = localStorage.getItem("username");
+        const savedPass = localStorage.getItem("password");
+
+        if (user === savedUser && pass === savedPass) {
+            alert("Login successful!");
+            window.location.href = "index.html";
+        } else {
+            alert("Invalid username or password");
+        }
+    }
+    
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+*{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    
+    #full-body{
+        width:100%;
+        display:flex;    
+    }
+
+    body {
+        font-family:'Lucida Sans';
+       background-color: #cbd9f4;
+        margin: 25px;
+        color: #333;    
+    }
+    .nav-links {      
+        list-style: none;     
+        display: flex;      
+        gap: 25px;
+    }
+     a:hover {
+        background-color: #1e40af;
+    }
+    #menu a:hover{
+    background:#388d93;
+}
+
+#text{
+    width:90%;
+    background:#80bcb6;
+    padding:20px;
+}
+.main-header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 30px;
+        background-color: hsl(220, 77%, 49%);
+        color: white;
+        font-family:'Lucida Sans';
+    }
+
+     a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+     background-color: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    }
+
+    a:hover {
+        background-color: #1e40af;
+    }
+    audio {
+    display: block;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* =============================
+   5. Video Player
+============================= */
+video {
+    display: block;
+    margin-top: 10px;
+    border: 3px solid #2563eb;
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+/* =============================
+   6. Lists
+============================= */
+/* ul {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    width: fit-content;
+} */
+
+li {
+    margin: 6px 0;
+}
+
+/* =============================
+   7. Horizontal Rule
+============================= */
+hr {
+    border: none;
+    height: 2px;
+    background-color: #d1d5db;
+    margin: 20px 0;
+}

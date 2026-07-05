@@ -1,0 +1,214 @@
+*{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    
+    #full-body{
+        width:100%;
+        display:flex;    
+    }
+
+    body {
+        font-family:'Lucida Sans';
+       background-color: #cbd9f4;
+        margin: 25px;
+        color: #c51edf;    
+    }
+    .nav-links {      
+        list-style: none;     
+        display: flex;      
+        gap: 25px;
+    }
+     a:hover {
+        background-color: #2956ec;
+    }
+    #text{
+    width:90%;
+    background:#87d5d6;
+    padding:20px;
+    color: rgb(227, 215, 215);
+}
+.main-header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 30px;
+        background-color: hsl(220, 77%, 49%);
+        color: rgb(249, 239, 245);
+        font-family:'Lucida Sans';
+    }
+
+     a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+     background-color: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    }
+
+    a:hover {
+        background-color: #1e40af;
+    }
+    /* ================= Box Sizing ================= */
+.box {
+    width: 200px;
+    height: 200px;
+    padding: 10px;
+    border: 5px solid rgb(224, 98, 98);
+    margin: 20px;
+    display: inline-block;
+    background: rgb(207, 207, 37);
+}
+
+.border-box {
+    box-sizing: border-box;
+    color: black;
+}
+
+.content-box {
+    box-sizing: content-box;
+    color: black;
+}
+
+
+#parent {
+    border: 1px solid rgb(26, 188, 74);
+    color: black;
+}
+
+#child {
+    border: 1px solid rgb(148, 227, 73);
+    margin: 50px 30px;
+    color: black;
+}
+
+
+
+#parent3 {
+    border: 1px solid rgb(199, 151, 151);
+    color: black;
+}
+
+#child-one {
+    border: 1px solid rgb(201, 142, 142);
+    margin: 30px;
+    color: black;
+}
+
+#child-two {
+    border: 1px solid rgb(200, 116, 214);
+    margin: 60px;
+    color: black;
+}
+
+
+.outline-demo {
+    border: 1px solid black;
+    outline: 5px dotted rgb(79, 188, 50);
+    padding: 10px;
+}
+
+
+.border-demo {
+    border: 16px groove rgb(53, 208, 66);
+    padding: 10px;
+    color: black;
+}
+
+
+.radius {
+    width: 100px;
+    height: 50px;
+    background: green;
+    margin: 10px;
+    color: black;
+}
+
+.r1 {
+    border-radius: 10px;
+    color: black;
+}
+
+.r2 {
+    border-radius: 50%;
+    color: black;
+}
+
+
+.padding-demo {
+    border: 1px solid black;
+    padding: 10px;
+    color: black;
+}
+
+
+.size {
+    border: 1px solid rgb(183, 173, 173);
+    margin: 10px;
+    padding: 5px;
+    color: black;
+}
+
+.fixed {
+    width: 100px;
+    height: 100px;
+    color: black;
+}
+
+.max {
+    max-width: 100px;
+    max-height: 100px;
+    color: black;
+}
+
+.min {
+    min-width: 100px;
+    min-height: 100px;
+    color: black;
+}
+
+
+p[id] {
+    padding: 20px;
+    width: 100px;
+    height: 50px;
+    background: rgb(231, 41, 139);
+    color: black;
+}
+
+#p1 {
+    border-radius: 10px;
+    color: black;
+}
+
+#p2 {
+    border-radius: 50%;
+    color: black;
+}
+
+
+#borderImgRound {
+    border: 10px solid transparent;
+    padding: 15px;
+    background: transparent;
+    border-image: url("Resourses/image5.jpg") 30 round;
+    color: black;
+}
+
+#borderImgStretch {
+    border: 10px solid transparent;
+    padding: 15px;
+    background: transparent;
+    border-image: url("Resourses/image4.jpg") 30 stretch;
+    color: black;
+}
+h1{
+    color: white;
+}
+h2{
+    color: #c51edf;
+}

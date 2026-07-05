@@ -1,0 +1,127 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  background:
+    linear-gradient(rgba(10, 15, 29, 0.6), rgba(10, 15, 29, 0.6)),
+    url("Resourses/BackgroundImage.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  filter: blur(9px);
+  z-index: -1;
+}
+
+ 
+ 
+ nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        
+        .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: #fff; font-size: 12px; font-weight: 600; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        
+        .dropdown { position: relative; }
+        .drop-content { 
+            display: none; position: absolute; background: #1e293b; min-width: 280px; 
+            border-radius: 8px; top: 35px; border: 1px solid rgba(255,255,255,0.1); 
+            max-height: 450px; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .drop-content a { color: #ccc; padding: 12px 18px; display: block; text-transform: none; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .drop-content a:hover { background: var(--primary); color: #000; }
+        .dropdown:hover .drop-content { display: block; }
+
+
+
+
+
+ 
+
+
+
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 2px;
+}
+.logo span {
+    color: #00c6ff;
+    font-size: 36px;
+}
+
+
+main {
+    width: 80%;
+    margin: 120px auto 40px;
+    display: flex;
+    gap: 5%;
+    min-height: calc(80vh - 120px);
+    align-items: center;
+}
+
+
+article {
+    width: 30%;
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 10px;
+ 
+}
+
+article h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+article p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #271212;
+    text-align: justify;
+    margin-top: 15px;
+}
+
+
+article,
+aside {
+    margin-top: 40px;
+   
+}
+
+/* Aside */
+aside {
+    width: 65%;
+    background: rgba(255,255,255,0.9);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+aside h2 {
+
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.aside-boxes {
+     background: rgba(255, 255, 255, 0.1); padding: 35px; border-radius: 20px; display: flex; gap: 50px; 
+     text-align: left; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(12px); 
+}
+  .info-col h5 { color: var(--primary); font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        .info-col p { font-size: 18px; font-weight: 600; }
+
+

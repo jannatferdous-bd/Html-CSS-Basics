@@ -1,0 +1,217 @@
+*{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    
+    #full-body{
+        width:100%;
+        display:flex;    
+    }
+
+    body {
+        font-family:'Lucida Sans';
+       background-color: #cbd9f4;
+        margin: 25px;
+        color: #c51edf;    
+    }
+    .nav-links {      
+        list-style: none;     
+        display: flex;      
+        gap: 25px;
+    }
+    
+    #text{
+    width:90%;
+    background:#25dde0;
+    padding:20px;
+    color: rgb(227, 215, 215);
+}
+.main-header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 30px;
+        background-color: hsl(220, 77%, 49%);
+        color: rgb(249, 239, 245);
+        font-family:'Lucida Sans';
+    }
+
+     a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+     background-color: #2563eb;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    }
+
+    a:hover {
+        background-color: #1e40af;
+    }
+.box {
+  width: 100px;
+  height: 100px;
+  background: rgb(211, 105, 178);
+  color: white;
+  text-align: center;
+  line-height: 100px;
+  margin-bottom: 20px;
+}
+
+
+.t1 {
+  transition: width 2s;
+}
+.t1:hover {
+  width: 300px;
+height: 300px;
+}
+
+
+.t2 {
+  transition: width 2s, height 3s, transform 2s;
+}
+.t2:hover {
+  width: 200px;
+  height: 200px;
+  transform: rotate(20deg);
+}
+
+
+.t3 {
+  transition: width 2s, height 4s;
+  transition-delay: 5s;
+}
+.t3:hover {
+width: 300px;
+height: 300px;
+}
+
+
+.t4 {
+ transition: width 2s, height 4s;
+  transition-timing-function: ease-out;
+}
+.t4:hover {
+  width: 300px;
+height: 300px;
+}
+
+
+.btn {
+  padding: 10px 20px;
+  background: rgb(221, 52, 181);
+  color: rgb(149, 211, 223);
+  border: none;
+  transition: background 0.5s, transform 0.5s;
+}
+.btn:hover {
+  background: rgb(35, 0, 100);
+  transform: scale(1.1);
+}
+
+/* Animations */
+.anim {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+/* Two step */
+@keyframes twoStep {
+  from { background: red; }
+  to { background: yellow; }
+}
+.a1 {
+  animation-name: twoStep;
+  background: green;
+  animation: twoStep 8s;
+}
+
+/* Multi color */
+@keyframes multi {
+  0% { background: red; }
+  25% { background: yellow; }
+  50% { background: blue; }
+  100% { background: green; }
+}
+.a2 {
+  background-color: cyan;
+animation-name:multi;
+  animation: multi 4s;
+}
+
+/* Delay */
+.a3 {
+  animation: multi 4s;
+  animation-delay: 2s;
+  background-color: rgb(231, 6, 175);
+}
+
+/* Iteration */
+.a4 {
+  animation: multi 4s;
+  animation-iteration-count: 3;
+  background-color: rgb(205, 22, 101);
+}
+
+/* Movement */
+@keyframes move {
+  from { left: 0; }
+  to { left: 300px; }
+}
+.move {
+  position: relative;
+  background: cyan;
+  animation: move 4s 3;
+}
+
+/* Reverse */
+.reverse {
+  animation-direction: reverse;
+  background: rgb(223, 59, 9);
+}
+
+/* Alternate */
+.alternate {
+  animation-direction: alternate;
+  background: rgb(221, 4, 47);
+}
+
+/* Timing */
+.ease {
+  animation-timing-function: ease-out;
+  background: cyan;
+}
+
+/* Loader */
+@keyframes load {
+  from { width: 0; }
+  to { width: 300px; }
+}
+.loader {
+  height: 20px;
+  background: rgb(54, 228, 14);
+  animation: load 4s infinite alternate;
+}
+
+
+@keyframes bounce {
+  0% { top: 0; }
+  50% { top: 150px; }
+  100% { top: 0; }
+}
+.ball {
+  width: 50px;
+  height: 50px;
+  background: rgb(233, 125, 17);
+  border-radius: 50%;
+  position: relative;
+  animation: bounce 1s infinite;
+}
+h2{
+    color: black;
+}

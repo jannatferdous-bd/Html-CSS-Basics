@@ -1,0 +1,184 @@
+*{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    #full-body{
+        width:100%;
+        display:flex;    
+    }
+
+    body {
+        font-family:'Lucida Sans';
+       background-color: #cbd9f4;
+        margin: 25px;
+        color: #333;    
+    }
+
+     h1 {
+        color: #dbdde9;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        color: #662774;
+        border-left: 5px solid #2563eb;
+        padding-left: 10px;
+        margin-top: 25px;
+    }
+ 
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    hr {
+        border: none;
+        height: 2px;
+        background-color: #d1d5db;
+        margin: 20px 0;
+    } 
+
+     #text{
+        width:90%;
+      background:#3acbde;
+        padding:20px;
+    }
+
+    .nav-links {      
+        list-style: none;     
+        display: flex;      
+        gap: 25px;
+    }
+
+   
+
+    a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    background-color: #2136ee;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    }
+
+    a:hover {
+        background-color: #38c8c5;
+    }
+
+    
+    li {
+    margin: 6px 0;
+    }
+
+    b {
+    color: #df0753;
+    }
+    
+    i {
+    color: #4f0cc2;
+    }
+    u, ins {
+    color: #b40fe7;
+    text-decoration: underline;
+    }
+
+    s, del {
+    color: #c91a92;
+    text-decoration: line-through;
+    }
+
+    sub {
+    color: #14f044;
+   }
+
+    sup {
+        color: #ef0fa8;
+    }
+    mark {
+    background-color: rgb(255, 255, 0);
+    padding: 2px 5px;
+    }
+
+
+    
+
+   
+
+    #menu a{
+        display:block;
+        color:rgb(73, 171, 180);
+        text-decoration:none;
+        padding:5px;
+    }
+
+   
+
+    
+    .main-header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 30px;
+        background-color: hsl(236, 77%, 45%);
+        color: white;
+        font-family: sans-serif;
+    }
+
+    .spacer {
+        width: 100px;
+    }
+
+    .h {
+        margin: 0;
+        font-size: 1.5rem;
+        flex-grow: 1;
+        text-align: center;
+    }
+   
+ 
+  
+
+    .text {
+        font-weight: bold;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+    }
+    
+    .nav-btn:hover {
+        background-color: #ddd;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
